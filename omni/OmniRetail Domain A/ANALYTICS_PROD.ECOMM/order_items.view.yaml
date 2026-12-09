@@ -193,3 +193,42 @@ measures:
       ${analytics_prod_ecomm__order_items.count} END
     label: Return Rate
     format: PERCENT_2
+
+  total_sale_price_excl_cancelled:
+    sql: ${sale_price}
+    label: Total Sale Price (excl. Cancelled)
+    format: currency_2
+    description: Sum of sale price excluding Cancelled line items. Returned items
+      are included. Helper for Average Order Value.
+    hidden: true
+    aggregate_type: sum
+    filters:
+      status:
+        not: Cancelled
+
+  order_count_excl_cancelled:
+    sql: ${order_id}
+    label: Order Count (excl. Cancelled)
+    format: number_0
+    description: Distinct orders having at least one non-Cancelled line item. Helper
+      for Average Order Value.
+    hidden: true
+    aggregate_type: count_distinct
+    filters:
+      status:
+        not: Cancelled
+
+  average_order_value:
+    sql: CASE WHEN ${order_count_excl_cancelled} = 0 THEN NULL ELSE
+      ${total_sale_price_excl_cancelled} / ${order_count_excl_cancelled} END
+    label: Panier moyen
+    format: currency_2
+    description: "Average order value: revenue per distinct order, excluding
+      Cancelled line items (never paid) but including Returned. Unlike Total
+      Sale Price, this measure applies the Cancelled exclusion itself. Computed
+      as a ratio of sums over distinct orders, not an average of line-item
+      prices."
+    synonyms: [ AOV, average order value, panier moyen, average basket, basket size ]
+    ai_context: Use for any question about average order value, basket size or
+      panier moyen. Already excludes Cancelled; do not add another status
+      filter. Never average sale_price directly (that is a line-item average).
