@@ -13,10 +13,6 @@ ai_context: |
 
   For any Sales or Retail question, always use the Order Items topic.
 
-ai_settings:
-  allow_custom_fields: never
-  allow_ctes: never
-
 # Extending the Shared Model Definitions.
 extends: [ OmniRetail Hub ]
 
@@ -28,4 +24,4 @@ access_grants:
     allowed_values: [ "true" ]
 
 # Exclude the Jaffle and Ledger Newsletter topics from the AI agent, dashboard assistant, and embedded chat
-ai_chat_topics: [ -ledger_demo_test_results, all_topics, -jaffle ]
+ai_chat_topics: [ -ledger_demo_test_results, all_topics ]
