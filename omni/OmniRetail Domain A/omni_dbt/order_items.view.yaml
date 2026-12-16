@@ -81,12 +81,12 @@ measures:
     description: Count of order item rows.
     aggregate_type: count
 
-  food_revenue_share:
-    # Measure is defined by the 'food_revenue_share' dbt metric (models/marts/semantic_metrics.yml)
-    sql: CAST(${omni_dbt__order_items.food_revenue} AS DOUBLE) /
-      NULLIF(CAST(${omni_dbt__order_items.gross_revenue} AS DOUBLE), 0)
-    label: Food Revenue Share
-    description: Share of revenue that comes from food items.
+  distinct_product_count:
+    # Measure is defined by the 'distinct_product_count' dbt metric (models/marts/order_items.yml)
+    sql: ${omni_dbt__order_items.product_id}
+    label: Distinct Product Count
+    description: demo somfy
+    aggregate_type: count_distinct
 
   gross_profit:
     # Measure is defined by the 'gross_profit' dbt metric (models/marts/order_items.yml)
@@ -94,6 +94,13 @@ measures:
       ${omni_dbt__order_items.supply_cost_total}
     label: Gross Profit
     description: Gross revenue less supply cost.
+
+  food_revenue_share:
+    # Measure is defined by the 'food_revenue_share' dbt metric (models/marts/semantic_metrics.yml)
+    sql: CAST(${omni_dbt__order_items.food_revenue} AS DOUBLE) /
+      NULLIF(CAST(${omni_dbt__order_items.gross_revenue} AS DOUBLE), 0)
+    label: Food Revenue Share
+    description: Share of revenue that comes from food items.
 
   gross_revenue:
     # Measure is defined by the 'gross_revenue' dbt metric (models/marts/order_items.yml)
@@ -124,13 +131,6 @@ measures:
     sql: ${omni_dbt__order_items.customer_id}
     label: Ordering Customer Count
     description: Distinct customers who purchased an order item.
-    aggregate_type: count_distinct
-
-  distinct_product_count:
-    # Measure is defined by the 'distinct_product_count' dbt metric (models/marts/order_items.yml)
-    sql: ${omni_dbt__order_items.product_id}
-    label: Distinct Product Count
-    description: demo somfy
     aggregate_type: count_distinct
 
 #The info below was pulled from your dbt repository and is read-only.

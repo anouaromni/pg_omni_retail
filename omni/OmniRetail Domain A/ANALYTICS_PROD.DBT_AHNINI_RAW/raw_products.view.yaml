@@ -22,12 +22,3 @@ dimensions:
 measures:
   count:
     aggregate_type: count
-
-#The info below was pulled from your dbt repository and is read-only.
-dbt:
-  name: raw_products
-  target_schema: DBT_AHNINI
-  config:
-    schema: raw
-    materialized: seed
-  referenced_by: [ stg_products ]
